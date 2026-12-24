@@ -1,0 +1,185 @@
+/* =================================
+   CHAMAHUB - FINTECH AUTH UI
+   Tala-inspired visual direction
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #f3f8f7;
+    color: #183b3a;
+}
+
+/* Registration container */
+
+.regfield {
+    width: 100%;
+    max-width: 430px;
+    margin: 45px auto;
+    padding: 35px 28px;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(20, 70, 65, 0.08);
+}
+
+/* Heading */
+
+.regfield h2 {
+    margin: 0 0 10px;
+    color: #123f3b;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.regfield h2::after {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 4px;
+    margin-top: 12px;
+    background: #00a88f;
+    border-radius: 10px;
+}
+
+/* Form */
+
+.regfield form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* Input fields */
+
+.regfield input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1.5px solid #dce9e6;
+    border-radius: 12px;
+    outline: none;
+    background: #f8fbfa;
+    color: #183b3a;
+    font-size: 15px;
+    font-family: inherit;
+    transition: 0.25s ease;
+}
+
+.regfield input::placeholder {
+    color: #91a5a1;
+}
+
+.regfield input:focus {
+    border-color: #00a88f;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 168, 143, 0.10);
+}
+
+/* Register button */
+
+.regfield form > button {
+    width: 100%;
+    height: 54px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 12px;
+    background: #00a88f;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.regfield form > button:hover {
+    background: #008f7a;
+    transform: translateY(-1px);
+}
+
+.regfield form > button:active {
+    transform: scale(0.98);
+}
+
+.regfield form > button:disabled {
+    background: #8ccbc0;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Error message */
+
+.regfield p[role="alert"] {
+    padding: 12px;
+    margin: 0;
+    border-radius: 9px;
+    background: #fff0ef;
+    color: #c0392b;
+    font-size: 13px;
+}
+
+/* Login redirect */
+
+.regfield > p {
+    margin-top: 25px;
+    color: #82938f;
+    text-align: center;
+    font-size: 14px;
+}
+
+.regfield > p button {
+    margin-left: 5px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #00a88f;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.regfield > p button:hover {
+    color: #007f6d;
+    text-decoration: underline;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    body {
+        background: #ffffff;
+    }
+
+    .regfield {
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+        margin: 0;
+        padding: 45px 24px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .regfield h2 {
+        font-size: 28px;
+    }
+
+    .regfield form {
+        gap: 16px;
+    }
+
+    .regfield input {
+        height: 56px;
+    }
+
+    .regfield form > button {
+        height: 56px;
+    }
+}
