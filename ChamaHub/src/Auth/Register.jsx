@@ -1,7 +1,10 @@
-import './Auth.css'
+
+import './Auth.css';
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext.jsx';
 
 function Register({ onSwitch }) {
+    const { register } = useAuth();
 
     const [formData, setFormData] = useState({
         name: '',
@@ -22,40 +25,21 @@ function Register({ onSwitch }) {
 
     async function handleSubmit(e) {
         e.preventDefault();
-
         setError('');
 
         if (formData.password !== formData.confirmPassword) {
-            return setError('Passwords do not match.');
+            setError('Passwords do not match.');
+            return;
         }
 
         setLoading(true);
 
         try {
-            const response = await fetch('/api/auth/register', {
-                method: 'POST',
-
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-
-                credentials: 'include',
-
-                body: JSON.stringify({
-                    name: formData.name,
-                    email: formData.email,
-                    password: formData.password
-                })
+            await register({
+                name: formData.name,
+                email: formData.email,
+                password: formData.password
             });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message);
-            }
-
-            window.location.href = '/dashboard';
-
         } catch (error) {
             setError(error.message || 'Registration failed.');
         } finally {
@@ -64,12 +48,10 @@ function Register({ onSwitch }) {
     }
 
     return (
-        <div className='regfield'>
-
+        <div className="regfield">
             <h2>Create Account</h2>
 
             <form onSubmit={handleSubmit}>
-
                 <input
                     type="text"
                     name="name"
@@ -122,7 +104,6 @@ function Register({ onSwitch }) {
                 <button type="submit" disabled={loading}>
                     {loading ? 'Creating Account...' : 'Register'}
                 </button>
-
             </form>
 
             <p>
@@ -131,7 +112,6 @@ function Register({ onSwitch }) {
                     Login
                 </button>
             </p>
-
         </div>
     );
 }

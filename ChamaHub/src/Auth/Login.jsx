@@ -1,7 +1,9 @@
 
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext.jsx';
 
 function Login({ onSwitch }) {
+    const { login } = useAuth();
 
     const [formData, setFormData] = useState({
         email: '',
@@ -25,26 +27,7 @@ function Login({ onSwitch }) {
         setLoading(true);
 
         try {
-            const response = await fetch('/api/auth/login', {
-                method: 'POST',
-
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-
-                credentials: 'include',
-
-                body: JSON.stringify(formData)
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message);
-            }
-
-            window.location.href = '/dashboard';
-
+            await login(formData);
         } catch (error) {
             setError(error.message || 'Login failed.');
         } finally {
@@ -53,12 +36,10 @@ function Login({ onSwitch }) {
     }
 
     return (
-        <div className='loginfield'>
-
+        <div className="loginfield">
             <h2>Welcome Back</h2>
 
             <form onSubmit={handleSubmit}>
-
                 <input
                     type="email"
                     name="email"
@@ -86,7 +67,6 @@ function Login({ onSwitch }) {
                 <button type="submit" disabled={loading}>
                     {loading ? 'Logging In...' : 'Login'}
                 </button>
-
             </form>
 
             <p>
@@ -95,7 +75,6 @@ function Login({ onSwitch }) {
                     Register
                 </button>
             </p>
-
         </div>
     );
 }
