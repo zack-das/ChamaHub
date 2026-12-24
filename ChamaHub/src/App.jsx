@@ -1,14 +1,24 @@
-import './App.css';
-//import Login from '../src/Auth/Login';//
-import Register from '/src/Auth/Register';
+
+import { useState } from 'react';
+import Register from './Auth/Register.jsx';
+import Login from './Auth/Login.jsx';
 
 function App() {
- return(
-    <>
-    <Register/>
-    
-    </>
- )
+    const [showRegister, setShowRegister] = useState(true);
+
+    return (
+        <>
+            {showRegister ? (
+                <Register
+                    onSwitch={() => setShowRegister(false)}
+                />
+            ) : (
+                <Login
+                    onSwitch={() => setShowRegister(true)}
+                />
+            )}
+        </>
+    );
 }
 
 export default App;

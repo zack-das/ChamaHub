@@ -53,7 +53,7 @@ function Login({ onSwitch }) {
     }
 
     return (
-        <div>
+        <div className='loginfield'>
 
             <h2>Welcome Back</h2>
 
