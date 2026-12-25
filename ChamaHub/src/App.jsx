@@ -1,7 +1,7 @@
-
 import { useState } from 'react';
 import Register from './Auth/Register.jsx';
 import Login from './Auth/Login.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 
 function App() {
@@ -20,41 +20,35 @@ function App() {
     }
 
     if (loading) {
-        return <p>Checking your session...</p>;
-    }
-
-    if (user) {
         return (
-            <div className="dashboard">
-                <h1>Welcome to ChamaHub, {user.name}!</h1>
-
-                <p>Email: {user.email}</p>
-
-                <h2>Your dashboard is coming soon.</h2>
-
-                {logoutError && (
-                    <p role="alert">{logoutError}</p>
-                )}
-
-                <button onClick={handleLogout}>
-                    Logout
-                </button>
+            <div className="session-loading">
+                <div className="loading-spinner" />
+                <p>Checking your session...</p>
             </div>
         );
     }
 
-    return (
-        <>
-            {showRegister ? (
-                <Register
-                    onSwitch={() => setShowRegister(false)}
+    if (user) {
+        return (
+            <>
+                <Dashboard
+                    user={user}
+                    onLogout={handleLogout}
                 />
-            ) : (
-                <Login
-                    onSwitch={() => setShowRegister(true)}
-                />
-            )}
-        </>
+
+                {logoutError && (
+                    <div className="global-error" role="alert">
+                        {logoutError}
+                    </div>
+                )}
+            </>
+        );
+    }
+
+    return showRegister ? (
+        <Register onSwitch={() => setShowRegister(false)} />
+    ) : (
+        <Login onSwitch={() => setShowRegister(true)} />
     );
 }
 

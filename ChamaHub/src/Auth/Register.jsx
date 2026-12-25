@@ -2,6 +2,7 @@
 import './Auth.css';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
+import Logo from '../components/Logo';
 
 function Register({ onSwitch }) {
     const { register } = useAuth();
@@ -49,6 +50,7 @@ function Register({ onSwitch }) {
 
     return (
         <div className="regfield">
+            <Logo width={200} />
             <h2>Create Account</h2>
 
             <form onSubmit={handleSubmit}>

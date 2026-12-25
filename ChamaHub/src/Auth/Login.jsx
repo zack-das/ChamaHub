@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
+import Logo from '../components/Logo';
 
 function Login({ onSwitch }) {
     const { login } = useAuth();
@@ -37,6 +38,7 @@ function Login({ onSwitch }) {
 
     return (
         <div className="loginfield">
+            <Logo width={200} />
             <h2>Welcome Back</h2>
 
             <form onSubmit={handleSubmit}>

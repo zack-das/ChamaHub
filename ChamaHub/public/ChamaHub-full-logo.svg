@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+<title id="title">ChamaHub — Community Financial Unity</title>
+<desc id="desc">Gold ChamaHub logo: a money bag enclosing an H, followed by the ChamaHub wordmark and the tagline Community Financial Unity.</desc>
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#F6C445"/>
+    <stop offset="48%" stop-color="#D99508"/>
+    <stop offset="100%" stop-color="#A96500"/>
+  </linearGradient>
+  <linearGradient id="goldLight" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0%" stop-color="#FFD76A"/>
+    <stop offset="100%" stop-color="#D58A00"/>
+  </linearGradient>
+</defs>
+<g transform="translate(30 0) scale(.82)">
+  <g stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M278 155 C247 119 226 88 241 72 C258 55 287 88 303 143" fill="none" stroke-width="17"/>
+    <path d="M302 145 C291 94 292 54 311 48 C334 41 344 91 326 148" fill="none" stroke-width="17"/>
+    <path d="M323 148 C348 96 374 68 391 82 C409 98 370 132 337 158" fill="none" stroke-width="17"/>
+    <path d="M270 155 Q302 174 338 155" fill="none" stroke-width="17"/>
+    <path d="M276 166 C225 184 170 217 137 275 C96 349 111 438 176 489 C237 536 341 535 411 491 C477 450 505 383 480 308 C460 247 405 197 335 166" fill="none" stroke-width="31"/>
+    <path d="M285 184 C231 210 193 251 178 302 C157 374 190 438 250 466 C311 496 390 478 433 431" fill="none" stroke-width="13"/>
+    <path d="M163 452 C245 514 376 509 463 429 C445 477 395 520 332 536 C259 554 191 523 150 481" fill="url(#gold)" stroke="none"/>
+    <path d="M296 443 C362 454 425 423 461 375 C450 425 405 462 354 469" fill="none" stroke-width="12"/>
+  </g>
+  <path d="M243 274 H283 V326 H350 V274 H390 V423 H350 V364 H283 V423 H243 Z" fill="url(#gold)"/>
+</g>
+<path d="M490 78 V442" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+<text x="555" y="285" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="142" font-weight="750" letter-spacing="-5" fill="url(#gold)">ChamaHub</text>
+<text x="565" y="365" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="34" font-weight="650" letter-spacing="7.5" fill="#B87905">COMMUNITY</text>
+<circle cx="890" cy="352" r="6.5" fill="#D99508"/>
+<text x="920" y="365" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="34" font-weight="650" letter-spacing="7.5" fill="#B87905">FINANCIAL</text>
+<circle cx="1190" cy="352" r="6.5" fill="#D99508"/>
+<text x="1220" y="365" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="34" font-weight="650" letter-spacing="7.5" fill="#B87905">UNITY</text>
+</svg>

@@ -9,6 +9,7 @@ const helmet = require('helmet');
 
 const pool = require('./config/db');
 const authRoutes = require('./routes/auth');
+const chamaRoutes = require('./routes/chamas');
 
 const app = express();
 
@@ -48,6 +49,7 @@ app.use(session({
 }));
 
 app.use('/api/auth', authRoutes);
+app.use('/api/chamas', chamaRoutes);
 
 app.get('/', (req, res) => {
   res.json({
